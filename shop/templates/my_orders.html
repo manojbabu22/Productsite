@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">📦 My Orders</h2>
+
+<div style="overflow-x: auto;">
+    <table style="width:100%; border-collapse: collapse; background:white; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+        <thead style="background:#f3f4f6; text-align:left;">
+            <tr>
+                <th style="padding:15px;">Order ID</th>
+                <th style="padding:15px;">Date</th>
+                <th style="padding:15px;">Total</th>
+                <th style="padding:15px;">Status</th>
+                <th style="padding:15px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr style="border-bottom:1px solid #eee;">
+                <td style="padding:15px; font-weight: 600;">#{{ order.id }}</td>
+                <td style="padding:15px;">{{ order.created_at|date:"d M Y" }}</td>
+                <td style="padding:15px;">₹{{ order.total_amount }}</td>
+                <td style="padding:15px;">
+                    {% if order.status == 'Delivered' %}
+                        <span style="color: #1cc88a; font-weight: 600;">{{ order.status }}</span>
+                    {% elif order.status == 'Cancelled' %}
+                        <span style="color: #ff4d4f; font-weight: 600;">{{ order.status }}</span>
+                    {% else %}
+                        <span style="color: #f6ad55; font-weight: 600;">{{ order.status }}</span>
+                    {% endif %}
+                </td>
+                <td style="padding:15px; display: flex; gap: 20px; align-items: center; justify-content: flex-start;">
+    <a href="{% url 'track_order' order.id %}" style="color:#4e73df; text-decoration:none; font-weight:600;">
+        View Details
+    </a>
+    
+    {% if order.status == 'Pending' %}
+        <a href="{% url 'delete_order' order.id %}" 
+           onclick="return confirm('Are you sure you want to cancel this order?')"
+           title="Cancel Order"
+           style="text-decoration:none; font-size: 18px; color:#9ca3af; transition: color 0.2s;"
+           onmouseover="this.style.color='#ef4444'" 
+           onmouseout="this.style.color='#9ca3af'">
+           <span style="border: 1px solid #e5e7eb; padding: 4px 8px; border-radius: 6px;">✕</span>
+        </a>
+    {% endif %}
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding:50px; text-align:center; color: #6b7280;">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🛒</div>
+                    <p>You haven't placed any orders yet.</p>
+                    <a href="{% url 'all_products' %}" style="color: #4e73df; font-weight: 600; text-decoration: none;">Start Shopping</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

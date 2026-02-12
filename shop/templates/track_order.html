@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .track-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #f1f2f6;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 12px;
+    }
+    .status-Pending { background: #fffaf0; color: #f6ad55; }
+    .status-Shipped { background: #ebf8ff; color: #4299e1; }
+    .status-Delivered { background: #f0fff4; color: #38a169; }
+    .status-Cancelled { background: #fff5f5; color: #e53e3e; }
+
+    /* Progress Bar CSS */
+    .progress-track {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 30px 0 40px;
+        position: relative;
+    }
+    .progress-track::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #e2e8f0;
+        z-index: 1;
+    }
+    .step { z-index: 2; text-align: center; background: #fff; padding: 0 10px; }
+    .step-circle {
+        width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0;
+        margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+        color: white; font-weight: bold;
+    }
+    .active .step-circle { background: #4e73df; }
+    .completed .step-circle { background: #1cc88a; }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 30px;
+    }
+    .item-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+<div class="track-container">
+    <div class="order-header">
+        <div>
+            <h2 style="margin:0;">Order #{{ order.id }}</h2>
+            <p style="color:#718096; margin:5px 0 0 0;">Placed on {{ order.created_at|date:"F d, Y" }}</p>
+        </div>
+        <span class="status-badge status-{{ order.status }}">
+            ● {{ order.status }}
+        </span>
+    </div>
+
+    <div class="progress-track">
+        <div class="step {% if order.status == 'Pending' %}active{% elif order.status != 'Cancelled' %}completed{% endif %}">
+            <div class="step-circle">{% if order.status != 'Pending' and order.status != 'Cancelled' %}✓{% else %}1{% endif %}</div>
+            <div style="font-size: 12px; font-weight: 600;">Ordered</div>
+        </div>
+        <div class="step {% if order.status == 'Shipped' %}active{% elif order.status == 'Delivered' %}completed{% endif %}">
+            <div class="step-circle">{% if order.status == 'Delivered' %}✓{% else %}2{% endif %}</div>
+            <div style="font-size: 12px; font-weight: 600;">Shipped</div>
+        </div>
+        <div class="step {% if order.status == 'Delivered' %}completed{% endif %}">
+            <div class="step-circle">3</div>
+            <div style="font-size: 12px; font-weight: 600;">Delivered</div>
+        </div>
+    </div>
+
+    <div style="background: #f8fafc; border-radius: 12px; padding: 25px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <h4 style="margin-top: 0; color: #1e293b;">🚚 Delivery Information</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 5px;">Tracking Number</p>
+                <p style="font-weight: 700; margin: 0; font-family: monospace; font-size: 16px;">
+                    {{ order.tracking_number|default:"Not assigned yet" }}
+                </p>
+            </div>
+            <div>
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 5px;">Expected Delivery</p>
+                <p style="font-weight: 700; margin: 0; font-size: 16px;">
+                    {{ order.expected_delivery|date:"d M Y"|default:"TBA" }}
+                </p>
+            </div>
+        </div>
+        {% if order.delivery_notes %}
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #cbd5e1;">
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 5px;">Delivery Notes</p>
+            <p style="font-style: italic; margin: 0;">"{{ order.delivery_notes }}"</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <h4 style="margin-bottom:10px;">Shipping Address</h4>
+            <p style="color:#4a5568; line-height:1.6; margin:0;">
+                <strong>{{ order.full_name }}</strong><br>
+                {{ order.address }}<br>
+                {{ order.city }}, {{ order.pincode }}<br>
+                Phone: {{ order.phone }}
+            </p>
+        </div>
+        <div>
+            <h4 style="margin-bottom:10px;">Payment Details</h4>
+            <p style="color:#4a5568; margin:0;">Method: {{ order.payment_method }}</p>
+            <p style="color:#4a5568; margin:5px 0 0 0;">Total Amount: <strong>₹{{ order.total_amount }}</strong></p>
+        </div>
+    </div>
+
+    <h4 style="margin-bottom:15px; border-top:1px solid #eee; padding-top:20px; margin-top:30px;">Order Items</h4>
+    {% for item in order.items.all %}
+    <div class="item-row">
+        <span>{{ item.product.name }} <strong>x {{ item.quantity }}</strong></span>
+        <span>₹{{ item.price }}</span>
+    </div>
+    {% endfor %}
+
+    <div style="margin-top:20px; text-align:right;">
+        <h3 style="color:#2d3748;">Total: ₹{{ order.total_amount }}</h3>
+    </div>
+</div>
+
+{% endblock %}

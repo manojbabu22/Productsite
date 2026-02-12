@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .checkout-container {
+        max-width: 1100px;
+        margin: 50px auto;
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .checkout-card, .summary-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .checkout-card { flex: 2; }
+    .summary-card { flex: 1; height: fit-content; }
+
+    .title {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        outline: none;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .summary-total {
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 15px;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 30px;
+        border: none;
+        background: linear-gradient(90deg, #4e73df, #1cc88a);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .place-order-btn:hover {
+        opacity: 0.9;
+    }
+
+    @media(max-width:768px){
+        .checkout-container{
+            flex-direction: column;
+        }
+    }
+</style>
+
+<form method="POST">
+    {% csrf_token %}
+
+<div class="checkout-container">
+
+    <!-- Address & Payment -->
+    <div class="checkout-card">
+        <div class="title">Shipping Address</div>
+
+        <div class="form-group">
+            <input type="text" name="full_name" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="phone" placeholder="Phone Number" required>
+        </div>
+
+        <div class="form-group">
+            <textarea name="address" rows="3" placeholder="Full Address" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="city" placeholder="City" required>
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="pincode" placeholder="Pincode" required>
+        </div>
+
+        <div class="title" style="margin-top:30px;">Payment Method</div>
+
+        <div class="form-group">
+            <select name="payment_method" required>
+                <option value="">Select Payment</option>
+                <option value="COD">Cash on Delivery</option>
+                <option value="UPI">UPI</option>
+                <option value="CARD">Credit/Debit Card</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-card">
+        <div class="title">Order Summary</div>
+
+        {% for item in products %}
+        <div class="order-item">
+            <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+            <span>₹{{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+
+        <div class="summary-total order-item">
+            <span>Total</span>
+            <span>₹{{ total }}</span>
+        </div>
+
+        <button type="submit" class="place-order-btn">
+            Place Order 🚀
+        </button>
+    </div>
+
+</div>
+
+</form>
+<div class="form-group">
+    <textarea name="delivery_notes" rows="2" placeholder="Delivery Notes (Optional: e.g. landmark, gate code)"></textarea>
+</div>
+{% endblock %}

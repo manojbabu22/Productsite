@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🛍️ Product Site</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f5f6fa;
+            color: #1f2937;
+        }
+
+        /* ================= PREMIUM TOP NAVBAR ================= */
+        .top-navbar {
+            background: #ffffff;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: #1f2937;
+        }
+
+        .logo span {
+            color: #4e73df;
+        }
+
+        /* Modern Search Bar UI */
+        .search-bar {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 0 30px;
+        }
+
+        .search-bar form {
+            display: flex;
+            width: 100%;
+            max-width: 550px;
+            background: #f3f4f6;
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar form:focus-within {
+            background: white;
+            border-color: #4e73df;
+            box-shadow: 0 0 0 4px rgba(78, 115, 223, 0.1);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            padding: 8px 20px;
+            border: none;
+            background: #4e73df;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .search-bar button:hover {
+            background: #2e59d9;
+        }
+
+        /* Cart & User Actions */
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-link-item {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link-item:hover {
+            color: #4e73df;
+        }
+
+        .cart {
+            position: relative;
+            font-size: 22px;
+            text-decoration: none;
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 50%;
+            transition: transform 0.2s;
+            display: flex;
+        }
+
+        .cart:hover { transform: scale(1.1); }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ff4d4f;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 2px solid white;
+        }
+
+        /* ================= SECOND NAVBAR ================= */
+        .menu-navbar {
+            background: #ffffff;
+            border-top: 1px solid #f3f4f6;
+            padding: 12px 40px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .menu-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .menu-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .menu-links a:hover { color: #4e73df; }
+
+        /* ================= MODERN FOOTER ================= */
+        .footer {
+            background: #111827;
+            color: #f3f4f6;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 14px;
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #4e73df;
+            padding-left: 5px;
+            transition: all 0.2s;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1f2937;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* Page Content */
+        .container { padding: 40px; min-height: 50vh; }
+
+        @media (max-width: 768px) {
+            .top-navbar { flex-direction: column; gap: 15px; padding: 20px; }
+            .footer-container { grid-template-columns: 1fr; }
+            .menu-links { gap: 20px; flex-wrap: wrap; }
+            .user-nav { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-navbar">
+        <div class="logo">
+            <a href="/">🛍️ <span>PRODUCT</span>SITE</a>
+        </div>
+
+        <div class="search-bar">
+            <form method="GET" action="{% url 'search_products' %}">
+                <input type="text" name="q" placeholder="Search for products..." value="{{ request.GET.q|default:'' }}">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="user-nav">
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_orders' %}" class="nav-link-item">📦 My Orders</a>
+                
+                <span style="font-weight:600; color:#374151;">Hi, {{ user.username }}</span>
+                
+                <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:none; color:#ef4444; font-weight:700; cursor:pointer;">Logout</button>
+                </form>
+
+                <a href="{% url 'cart_view' %}" class="cart">
+                    🛒
+                    <span class="cart-count" id="cart-count">{{ cart_items_count|default:0 }}</span>
+                </a>
+            {% else %}
+                <a href="/accounts/login/" class="nav-link-item">Login</a>
+                <a href="{% url 'register' %}" style="background:#4e73df; color:white; padding:8px 20px; border-radius:10px; text-decoration:none; font-weight:600;">Register</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="menu-navbar">
+        <div class="menu-links">
+            <a href="/">Home</a>
+            <a href="{% url 'all_products' %}">Products</a>
+            <a href="/about">About</a>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="background:#ecfdf5; color:#065f46; padding:15px; margin:20px 40px; border-radius:12px; text-align:center; border:1px solid #a7f3d0; font-weight:600;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3 style="color: #4e73df;">🛍️ Product Site</h3>
+                <p>Your one-stop shop for everything awesome. Quality products delivered to your door with the best customer service.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="{% url 'all_products' %}">Products</a>
+                <a href="/about">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@productsite.com</p>
+                <p>Phone: +1 234 567 890</p>
+                <p>Address: 123 Street, City, Country</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Product Site. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+    document.querySelectorAll('.add-to-cart-form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const url = this.action;
+            const csrfToken = this.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            fetch(url, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': csrfToken },
+            })
+            .then(response => {
+                if (response.ok) {
+                    const cartCount = document.getElementById('cart-count');
+                    if(cartCount) {
+                        cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                    }
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+    </script>
+</body>
+</html>

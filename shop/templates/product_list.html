@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+        width: 200px;
+        height: 200px;
+        object-fit: contain;
+    }
+
+    .product-info {
+        padding: 15px;
+    }
+
+    .product-name {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .product-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1cc88a;
+        margin-bottom: 12px;
+    }
+
+    .view-btn {
+        display: inline-block;
+        padding: 8px 15px;
+        background: linear-gradient(90deg, #4e73df, #1cc88a);
+        color: #fff;
+        border-radius: 20px;
+        font-size: 14px;
+        transition: opacity 0.3s ease;
+    }
+
+    .view-btn:hover {
+        opacity: 0.85;
+    }
+
+    @media (max-width: 600px) {
+        .product-card img {
+            height: 170px;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h2>{{ title|default:"🛒 Products" }}</h2>
+</div>
+
+{% if not products %}
+    <div style="text-align: center; padding: 50px 0;">
+        <h3>No products found for "{{ query }}"</h3>
+        <p>Try checking your spelling or using different keywords.</p>
+        <a href="{% url 'all_products' %}" style="color: #4e73df; font-weight: 600;">View all products</a>
+    </div>
+{% endif %}
+
+<div class="product-grid">
+    {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <div class="product-info">
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-price">₹{{ product.price }}</div>
+                <span class="view-btn">View Details</span>
+            </div>
+        </a>
+    {% endfor %}
+</div>
+
+{% endblock %}
